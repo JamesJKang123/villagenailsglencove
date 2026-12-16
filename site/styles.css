@@ -1,0 +1,508 @@
+@font-face {
+  font-family: Lora;
+  src: url("assets/fonts/Lora-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/DM-Sans-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/DM-Sans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --plum: #482854;
+  --violet: #79548e;
+  --lilac: #f4edf8;
+  --paper: #fdfbff;
+  --ink: #2f2633;
+  --gold: #c1ac7c;
+  --line: #ded2e4;
+  --serif: Lora, Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 6vw, 6rem);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: 1rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 {
+  font: 400 1.12em/1.2 var(--serif);
+  color: var(--plum);
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.25rem, 3.7vw, 3.5rem);
+  letter-spacing: -.035em;
+}
+
+address { font-style: normal; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .25em; }
+a:focus-visible { outline: 3px solid #8a4e12; outline-offset: 5px; }
+footer a:focus-visible { outline-color: #ffdc91; }
+
+.wrap {
+  width: min(calc(100% - 2 * var(--gutter)), 76rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  left: 1rem;
+  top: 1rem;
+  padding: .7rem 1rem;
+  background: white;
+  color: var(--plum);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+.symbols { position: absolute; width: 0; height: 0; }
+.icon, .drawing {
+  flex: none;
+  width: 1.22em;
+  height: 1.22em;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button, .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-height: 2.75rem;
+  color: var(--plum);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.button {
+  min-height: 3.25rem;
+  padding: .78rem 1.65rem;
+  border: 1.5px solid var(--plum);
+  border-radius: 100vw;
+  color: white;
+  background: var(--plum);
+}
+.button:hover {
+  background: #643b73;
+  border-color: #643b73;
+  text-decoration: none;
+}
+.outline {
+  color: var(--plum);
+  background: transparent;
+}
+.outline:hover { color: white; }
+.text-link {
+  text-decoration: underline;
+  text-underline-offset: .32em;
+  text-decoration-thickness: 1px;
+}
+.text-link:hover { color: var(--violet); text-decoration-thickness: 2px; }
+
+/* The small second line of the wordmark follows the gift stationery. */
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  color: var(--plum);
+}
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-top: .875rem;
+  gap: .5rem;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .4em;
+  font: 400 clamp(1rem, 4.6vw, 1.625rem)/1.1 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.wordmark:hover { text-decoration: none; }
+.wordmark img { width: 2.05em; height: auto; }
+.town {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  margin-top: .45em;
+  font: 700 .48em/1.1 var(--sans);
+  letter-spacing: .32em;
+}
+.town::before, .town::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--gold);
+}
+.book {
+  padding: .6rem .9rem;
+  min-height: 2.75rem;
+  font-size: .875rem;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  align-items: center;
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: .9375rem;
+  font-weight: 700;
+}
+.site-header nav { grid-column: 1 / -1; grid-row: 2; }
+
+/* Keep the open side of the watercolor toward the copy. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(110deg, #f7f0fa, var(--lilac) 51%, #ecdef3);
+}
+.hero-art, .wash, .hero-flower {
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+}
+.hero-art {
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+}
+.wash { display: none; }
+.hero-flower {
+  width: 53%;
+  height: auto;
+  transform: scaleX(-1);
+}
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 2rem 1.875rem;
+}
+.motto {
+  max-width: 44%;
+  font: italic clamp(1.1rem, 4.6vw, 1.5rem)/1.38 var(--serif);
+  color: var(--violet);
+  text-wrap: balance;
+}
+h1 {
+  max-width: 100%;
+  margin: 1.05rem 0 1.15rem;
+  font-size: clamp(2.2rem, 11.15vw, 4.6rem);
+  line-height: 1.1;
+  letter-spacing: -.032em;
+  text-wrap: initial;
+}
+h1 span { display: block; }
+.intro { max-width: 32rem; text-wrap: balance; }
+.hero-links, .booking-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  width: 100%;
+  gap: .5rem;
+}
+.hero-links { margin-top: 1.35rem; }
+.booking-bar { display: none; }
+.hero-links .button, .booking-bar .button {
+  padding: .72rem .5rem;
+  min-height: 3.125rem;
+  font-size: .9375rem;
+  gap: .42em;
+}
+.see-services { grid-column: 1 / -1; justify-self: center; font-size: .9375rem; }
+.quick-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: .25rem .65rem;
+  margin-top: .65rem;
+  font-size: .875rem;
+  color: var(--plum);
+}
+.quick-info a { font-weight: 700; }
+.quick-info span {
+  padding-left: .65rem;
+  border-left: 1px solid var(--gold);
+  line-height: 1.25;
+}
+
+/* Menu */
+.services {
+  padding-block: clamp(2.5rem, 3.7vw, 3.125rem) clamp(3.25rem, 6vw, 6rem);
+  text-align: center;
+}
+.services > p {
+  margin: .65rem auto 0;
+  color: #56475c;
+  max-width: 17rem;
+  text-wrap: balance;
+}
+.services > p a { display: inline-block; }
+.menu {
+  display: grid;
+  margin-top: 2rem;
+}
+.service {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 1.1rem;
+  text-align: left;
+  padding: 1.4rem 0;
+}
+.service + .service { border-top: 1px solid var(--line); }
+.service:first-child { padding-top: 0; }
+.service:last-child { padding-bottom: 0; }
+.drawing {
+  grid-row: 1 / 3;
+  width: 3rem;
+  height: 3rem;
+  color: var(--violet);
+  stroke-width: 1.75;
+}
+.gold { stroke: #b2955e; }
+h3 {
+  font-size: clamp(1.3rem, 1.65vw, 1.625rem);
+  letter-spacing: -.028em;
+}
+ul { list-style: none; padding: 0; margin-top: .6rem; }
+li + li { margin-top: .38rem; }
+
+/* Folded paper and floral seal, independent of the printable certificate. */
+.gifts {
+  background: var(--lilac);
+  border-block: 1px solid var(--line);
+}
+.gifts-inner, .visit {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+  padding-block: clamp(3rem, 5.6vw, 5.75rem);
+}
+.gift-art {
+  width: min(95%, 28rem);
+  position: relative;
+  aspect-ratio: 1.6;
+  font-size: min(3.1vw, 1.5rem);
+}
+.envelope, .flap, .seal, .gift-flower { position: absolute; }
+.envelope {
+  width: 78%;
+  aspect-ratio: 1.74;
+  bottom: 6%;
+  right: 4%;
+  transform: rotate(-7deg);
+  border-radius: .14em;
+  background: linear-gradient(145deg, #efe3ee, #fffafd);
+  box-shadow: 0 .8em 1.35em -.45em #4e205739, 0 .12em .25em #4e20571c;
+}
+.envelope::before, .flap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(165deg, white, #faf3f9);
+  clip-path: polygon(0 100%, 50% 32%, 100% 100%);
+}
+.flap {
+  inset: 0;
+  border-radius: inherit;
+  filter: drop-shadow(0 2px 2px #6335672e);
+}
+.flap::before {
+  background: linear-gradient(174deg, #fff, #f6edf9);
+  clip-path: polygon(0 0, 100% 0, 52% 62%, 48% 62%);
+}
+.seal {
+  display: grid;
+  place-items: center;
+  width: 19%;
+  aspect-ratio: 1;
+  left: 40.5%;
+  top: 40%;
+  background: #f8effa;
+  border: 1px solid var(--gold);
+  outline: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 6px #59366036;
+}
+.seal img { width: 73%; height: auto; }
+.gift-flower { top: -4%; left: -2%; width: 63%; height: auto; transform: rotate(-6deg); }
+.gift-copy p { max-width: 26rem; margin: 1rem auto 1.55rem; text-wrap: pretty; }
+.gift-copy .button { padding-inline: 1.3rem; }
+
+.visit address { margin-top: 1.2rem; }
+.visit address p, .visit address a {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  text-align: left;
+  min-height: 2.75rem;
+}
+.visit address p { align-items: flex-start; margin-bottom: .25rem; }
+.visit address p .icon { margin-top: .18em; }
+.visit address .icon, .visit-links .text-link .icon { color: var(--violet); }
+.visit address a { color: var(--plum); }
+.visit-links { display: grid; justify-items: start; }
+.visit-links .button { width: 100%; margin-bottom: .75rem; }
+footer {
+  background: var(--plum);
+  color: var(--paper);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  padding-block: 2.5rem;
+  font-size: .9375rem;
+  text-align: center;
+}
+footer .wordmark { font-size: 1.375rem; }
+footer address { max-width: 17rem; }
+footer address span { display: block; }
+footer address a { display: block; margin-top: .4rem; font-weight: 700; }
+footer nav { gap: 1.5rem; }
+footer nav a { text-decoration: underline; text-underline-offset: .3em; }
+
+@media (max-width: 22rem) {
+  .wordmark img { width: 1.7em; }
+  .book { padding-inline: .75rem; }
+  .book .icon { display: none; }
+  .quick-info { flex-direction: column; }
+  .quick-info span { border: 0; padding: 0; }
+  .hero-links .button, .booking-bar .button { font-size: .875rem; }
+  .gift-copy .button { padding-inline: .9rem; }
+}
+
+@media (width < 44rem) and (min-height: 30rem) {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .booking-bar {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    visibility: hidden;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: .65rem var(--gutter) calc(.65rem + env(safe-area-inset-bottom));
+  }
+  .booking-bar.visible { visibility: visible; }
+}
+
+@media (min-width: 32rem) {
+  .header-inner { padding-top: 1.25rem; padding-bottom: .5rem; }
+  .site-header nav { justify-content: center; gap: 2.75rem; }
+  .book { padding-inline: 1.3rem; font-size: 1rem; }
+  .hero-inner { padding-block: 2.5rem; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .hero-links .button { padding-inline: 1.1rem; }
+  .see-services { margin-left: .4rem; }
+  .quick-info { justify-content: start; font-size: 1rem; gap: 1.25rem; margin-top: 1.35rem; }
+  .quick-info span { padding-left: 1.25rem; }
+  .services > p { max-width: none; }
+  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.75rem; }
+  .service { display: block; padding: 0 .75rem; text-align: center; }
+  .drawing { width: 3.5rem; height: 3.5rem; margin: 0 auto .95rem; }
+  ul { margin-top: .8rem; }
+  .service + .service { border-top: 0; }
+  .service:nth-child(even) { border-left: 1px solid var(--line); }
+}
+
+@media (min-width: 44rem) {
+  .hero-inner { padding-block: clamp(3.1rem, 4.45vw, 4.75rem); }
+  .hero-flower {
+    width: auto;
+    height: 97%;
+    max-width: 48%;
+    object-fit: contain;
+    object-position: top left;
+    right: max(3%, (100% - 88rem) / 2);
+    transform: rotate(5deg) scaleX(-1);
+    transform-origin: 50% 38%;
+  }
+  .wash { display: block; width: 57%; height: 100%; }
+  .motto { max-width: none; font-size: clamp(1.25rem, 1.7vw, 1.65rem); }
+  h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); margin-block: 1rem 1.125rem; }
+  h1 span:first-child { display: inline; }
+  .intro { max-width: min(60%, 32rem); font-size: clamp(1.0625rem, 1.38vw, 1.25rem); }
+  .hero-links { gap: 1rem; margin-top: 1.9rem; }
+  .hero-links .button { font-size: 1rem; padding-inline: 1.625rem; min-height: 3.375rem; gap: .625rem; }
+  .see-services { font-size: 1rem; margin-left: .75rem; }
+  .quick-info { margin-top: 1.4rem; }
+  .gifts-inner, .visit { grid-template-columns: 1fr 1fr; text-align: left; gap: 6%; }
+  .gift-copy, .visit { font-size: 1.125rem; }
+  .gift-copy { justify-self: start; }
+  .gift-copy p { margin-left: 0; }
+  .gift-copy .button, .visit .button, .visit .text-link { font-size: 1rem; }
+  .visit { width: min(calc(100% - 2 * var(--gutter)), 58rem); }
+  .visit-links { padding-block: 1.5rem; }
+  .footer-inner { flex-direction: row; justify-content: space-between; }
+}
+
+@media (min-width: 56rem) {
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(2rem, 5vw, 5.5rem);
+    padding-block: 1.25rem;
+  }
+  .site-header .wordmark { margin-right: auto; font-size: clamp(1.3rem, 2vw, 1.75rem); }
+  .site-header nav { gap: clamp(1.5rem, 3vw, 3.25rem); }
+  .site-header nav a { font-size: 1rem; }
+  .book { min-height: 3rem; padding-inline: 1.5rem; }
+  .gift-art { font-size: min(1.6vw, 1.5rem); }
+  footer address { max-width: none; }
+  footer address span { display: inline; }
+}
+
+@media (min-width: 64rem) {
+  .menu { grid-template-columns: 1fr .8fr 1.25fr .95fr; margin-top: 2.2rem; }
+  .service + .service { border-left: 1px solid var(--line); }
+  .services > p { font-size: 1.125rem; }
+  .service ul { font-size: 1.0625rem; }
+  .drawing { width: 3.75rem; height: 3.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .button { transition: background-color .18s, border-color .18s, color .18s; }
+}
