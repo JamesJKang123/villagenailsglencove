@@ -42,7 +42,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3, p { margin: 0; }
 h1, h2, h3 {
   font: 400 1.12em/1.2 var(--serif);
   color: var(--plum);
@@ -78,7 +78,7 @@ footer a:focus-visible { outline-color: #ffdc91; }
 }
 .skip-link:focus { transform: none; }
 .symbols { position: absolute; width: 0; height: 0; }
-.icon, .drawing {
+.icon {
   flex: none;
   width: 1.22em;
   height: 1.22em;
@@ -263,46 +263,70 @@ h1 span { display: block; }
   line-height: 1.25;
 }
 
-/* Menu */
-.services {
-  padding-block: clamp(2.5rem, 3.7vw, 3.125rem) clamp(3.25rem, 6vw, 6rem);
-  text-align: center;
-}
-.services > p {
-  margin: .65rem auto 0;
-  color: #56475c;
-  max-width: 17rem;
-  text-wrap: balance;
-}
-.services > p a { display: inline-block; }
-.menu {
-  display: grid;
-  margin-top: 2rem;
-}
-.service {
-  display: grid;
-  grid-template-columns: 3rem 1fr;
-  column-gap: 1.1rem;
-  text-align: left;
-  padding: 1.4rem 0;
-}
-.service + .service { border-top: 1px solid var(--line); }
-.service:first-child { padding-top: 0; }
-.service:last-child { padding-bottom: 0; }
-.drawing {
-  grid-row: 1 / 3;
-  width: 3rem;
-  height: 3rem;
-  color: var(--violet);
-  stroke-width: 1.75;
-}
-.gold { stroke: #b2955e; }
 h3 {
   font-size: clamp(1.3rem, 1.65vw, 1.625rem);
   letter-spacing: -.028em;
 }
-ul { list-style: none; padding: 0; margin-top: .6rem; }
-li + li { margin-top: .38rem; }
+
+/* Menu */
+.services {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+.menu-intro { text-align: center; }
+.menu-intro p { margin: .75rem 0 .25rem; }
+.menu-intro p a, .menu p a {
+  color: var(--plum);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.menu { border-top: 1px solid var(--line); }
+.menu details { border-bottom: 1px solid var(--line); }
+.menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:hover h3 { color: var(--violet); }
+.menu summary:focus-visible { outline: 3px solid #8a4e12; outline-offset: 3px; }
+.menu summary::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--plum);
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+              linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+.menu details[open] summary::after { background-size: 100% 2px, 0 0; }
+.menu dl, .menu p { margin: 0; padding-bottom: 1.25rem; }
+.menu dl div {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  padding-block: .25rem;
+}
+.menu dl div::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-bottom: 1px dotted #bcb1c0;
+}
+.menu dd {
+  order: 2;
+  margin: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
 
 /* Folded paper and floral seal, independent of the printable certificate. */
 .gifts {
@@ -451,13 +475,6 @@ footer nav a { text-decoration: underline; text-underline-offset: .3em; }
   .see-services { margin-left: .4rem; }
   .quick-info { justify-content: start; font-size: 1rem; gap: 1.25rem; margin-top: 1.35rem; }
   .quick-info span { padding-left: 1.25rem; }
-  .services > p { max-width: none; }
-  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.75rem; }
-  .service { display: block; padding: 0 .75rem; text-align: center; }
-  .drawing { width: 3.5rem; height: 3.5rem; margin: 0 auto .95rem; }
-  ul { margin-top: .8rem; }
-  .service + .service { border-top: 0; }
-  .service:nth-child(even) { border-left: 1px solid var(--line); }
 }
 
 @media (min-width: 44rem) {
@@ -503,6 +520,9 @@ footer nav a { text-decoration: underline; text-underline-offset: .3em; }
     gap: clamp(2rem, 5vw, 5.5rem);
     padding-block: 1.25rem;
   }
+  .services { grid-template-columns: 2fr 3fr; gap: 6%; }
+  .menu-intro { text-align: left; align-self: start; position: sticky; top: 2rem; }
+  .menu { font-size: 1.0625rem; }
   .site-header .wordmark { margin-right: auto; font-size: clamp(1.3rem, 2vw, 1.75rem); }
   .site-header nav { gap: clamp(1.5rem, 3vw, 3.25rem); }
   .site-header nav a { font-size: 1rem; }
@@ -514,11 +534,6 @@ footer nav a { text-decoration: underline; text-underline-offset: .3em; }
 
 @media (min-width: 64rem) {
   .visit { grid-template-columns: 1fr 1.1fr 1fr; gap: 4%; }
-  .menu { grid-template-columns: 1fr .8fr 1.25fr .95fr; margin-top: 2.2rem; }
-  .service + .service { border-left: 1px solid var(--line); }
-  .services > p { font-size: 1.125rem; }
-  .service ul { font-size: 1.0625rem; }
-  .drawing { width: 3.75rem; height: 3.75rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
