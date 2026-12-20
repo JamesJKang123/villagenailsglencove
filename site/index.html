@@ -6,10 +6,12 @@
   <title>Village Nails of Glen Cove | Nail Salon in Glen Cove, NY</title>
   <meta name="description" content="See prices for manicures, pedicures, UV gel, extensions, waxing and threading at Village Nails of Glen Cove. Call (516) 674-6245 to book.">
   <link rel="canonical" href="https://villagenailsglencove.com/">
-  <meta name="theme-color" content="#fdfbff">
-  <link rel="icon" type="image/svg+xml" href="assets/flower.svg">
-  <link rel="preload" href="assets/fonts/Lora-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <meta name="theme-color" content="#fcf9f4">
+  <link rel="icon" type="image/svg+xml" href="assets/cove.svg">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/DM-Sans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/cherry.webp">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -52,9 +54,10 @@
     ]
   }
   </script>
+  <script defer src="salon.js"></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="phone" viewBox="0 0 24 24">
       <path d="M7.1 2.8c.8-.1 1.4.4 1.6 1.1l1.1 3.8c.2.6 0 1.2-.5 1.6l-1.7 1.4a15.8 15.8 0 0 0 5.7 5.7l1.4-1.7c.4-.5 1-.7 1.6-.5l3.8 1.1c.7.2 1.2.8 1.1 1.6l-.2 2.7c-.1 1-1 1.7-2 1.7A18 18 0 0 1 2.7 5c0-1 .7-1.9 1.7-2z"/>
@@ -66,235 +69,217 @@
     <symbol id="clock" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/>
     </symbol>
-    <symbol id="yelp" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M10.9 1.2c.7-.1 1.2.4 1.2 1.1l.2 8.5c0 1.1-1.2 1.5-1.9.6L5.2 4.2c-.3-.5-.2-1.1.3-1.4 1.4-.8 3.8-1.5 5.4-1.6ZM4 11l5.2 2.1c1 .4.9 1.7-.1 2l-5.6 1.3c-.6.1-1-.3-1.1-.8a11.4 11.4 0 0 1 .4-4c.2-.6.6-.9 1.2-.6Zm6.5 6.1c.6-.8 1.8-.4 1.8.6l-.1 5c0 .6-.4 1-1 .9-1.5-.1-2.9-.7-4.1-1.4-.5-.3-.5-.8-.2-1.3Zm4.2.2c-.5-.9.4-1.9 1.3-1.5l4.7 1.7c.5.2.7.8.4 1.3-.6 1.1-1.7 2.4-2.9 3.2-.5.3-1 .2-1.3-.4Zm1-4.1c-1 .2-1.6-.9-.9-1.7l3.4-3.9c.4-.5 1-.5 1.4 0 1 1.1 1.7 2.5 2 3.6.1.6-.1 1-.7 1.1Z"/>
+    <symbol id="camera" viewBox="0 0 24 24">
+      <path d="M4 6.5h3L9 4h6l2 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/>
+      <circle cx="12" cy="13" r="4"/>
     </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
   </svg>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#top">
-        <img src="assets/flower.svg" width="54" height="54" alt="">
-        <span>Village Nails <span class="town">of Glen Cove</span></span>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="#top" aria-label="Village Nails of Glen Cove">
+        <img src="assets/cove.svg" alt="" width="48" height="48">
+        <span>Village Nails <small>of Glen Cove</small></span>
       </a>
       <nav aria-label="Main">
-        <a href="#services">Services</a>
+        <a href="#services">Services <span>&amp; prices</span></a>
         <a href="#gifts">Gift certificates</a>
-        <a href="#visit">Visit us</a>
+        <a href="#visit">Hours &amp; location</a>
       </nav>
-      <a class="button book" href="tel:+15166746245">
-        <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call to book
-      </a>
+      <a class="phone" href="tel:+15166746245"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>(516) 674-6245</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="headline">
-      <div class="hero-art" aria-hidden="true">
-        <svg class="wash" viewBox="0 0 860 610" preserveAspectRatio="none">
-          <path fill="#e6d5ee" fill-opacity=".54" d="M860 54C631 94 742 394 426 457 198 502 203 575 0 610h860Z"/>
-          <path fill="#dac2e5" fill-opacity=".35" d="M860 226C664 277 766 492 431 531c-105 12-176 33-232 79h661Z"/>
-          <path stroke="#c1ac7c" stroke-width="1.2" fill="none" d="M878 112C630 241 814 408 475 485 266 533 229 513 115 638"/>
-        </svg>
-        <img class="hero-flower" src="assets/hibiscus.webp" width="1000" height="1000" alt="" fetchpriority="high">
-      </div>
-      <div class="wrap hero-inner">
-        <p class="motto">A little time, just for you.</p>
-        <h1 id="headline">Manicures &amp; <span>pedicures</span> <span>in Glen Cove</span></h1>
-        <p class="intro">Our neighborhood salon offers gel manicures, spa pedicures, nail&nbsp;art, waxing and brow services.</p>
-        <div class="hero-links">
-          <a class="button" href="tel:+15166746245">
-            <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call to book
-          </a>
-          <a class="button outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Village%20Nails%20of%20Glen%20Cove%2C%20214%20Glen%20Cove%20Ave%2C%20Suite%20L%2C%20Glen%20Cove%2C%20NY%2011542&amp;destination_place_id=ChIJFyeDAZSFwokRTmAx9wRManQ">
-            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Get directions
-          </a>
-          <a class="text-link see-services" href="#services">Services &amp; prices</a>
+      <img class="cover" src="assets/cherry.webp" width="1902" height="827" alt="" fetchpriority="high">
+      <div class="wrap">
+        <p class="eyebrow">Glen Cove, New York</p>
+        <h1 id="headline">Manicures &amp; <em>pedicures</em></h1>
+        <p class="intro">Classic polish, gel, extensions and nail art, plus waxing and threading. Open seven days a week.</p>
+        <div class="actions">
+          <a class="button" href="tel:+15166746245"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call to book</a>
+          <a class="link" href="#services">See prices <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
-        <address class="quick-info">
-          <a href="tel:+15166746245">(516) 674-6245</a>
-          <span>214 Glen Cove Ave, Suite L</span>
-        </address>
       </div>
     </section>
 
-    <section class="wrap services" id="services" aria-labelledby="menu-heading">
-      <div class="menu-intro">
-        <h2 id="menu-heading">Service menu</h2>
-        <p>For appointments, call <a href="tel:+15166746245">(516) 674-6245</a>.</p>
-        <a class="text-link" href="https://www.google.com/maps/contrib/102119581395202487509/photos">
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M4 6.5h3L9 4h6l2 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/>
-            <circle cx="12" cy="13" r="4"/>
-          </svg>
-          See our photos on Google Maps
+    <div class="strip">
+      <div class="wrap quick">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Village%20Nails%20of%20Glen%20Cove%2C%20214%20Glen%20Cove%20Ave%2C%20Suite%20L%2C%20Glen%20Cove%2C%20NY%2011542&amp;destination_place_id=ChIJFyeDAZSFwokRTmAx9wRManQ" aria-label="Get directions to 214 Glen Cove Ave, Suite L, Glen Cove, NY 11542">
+          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+          <span><small>Get directions</small>214 Glen Cove Ave, Suite L</span>
+          <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a href="#visit">
+          <svg class="icon" aria-hidden="true"><use href="#clock"/></svg>
+          <span><small id="day-label">Hours</small><span id="today">Open seven days a week</span></span>
+          <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+        </a>
+        <a href="https://www.google.com/maps/contrib/102119581395202487509/photos">
+          <svg class="icon" aria-hidden="true"><use href="#camera"/></svg>
+          <span><small>Salon photos</small>View our work on Google</span>
+          <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
         </a>
       </div>
-      <div class="menu">
-        <details open>
-          <summary><h3>Manicures</h3></summary>
-          <dl>
-            <div><dt>Manicure</dt><dd>$15</dd></div>
-            <div><dt>French Manicure</dt><dd>$20</dd></div>
-            <div><dt>Buff Manicure</dt><dd>$20</dd></div>
-            <div><dt>Spa Manicure</dt><dd>$45</dd></div>
-            <div><dt>Paraffin Manicure</dt><dd>$40</dd></div>
-            <div><dt>Polish Change</dt><dd>$10</dd></div>
-            <div><dt>Color Gel Manicure</dt><dd>$35</dd></div>
-            <div><dt>Color Gel French</dt><dd>$45</dd></div>
-            <div><dt>Powder Color Gel</dt><dd>$50</dd></div>
-            <div><dt>Powder Color French</dt><dd>$65</dd></div>
-          </dl>
-        </details>
-        <details>
-          <summary><h3>Pedicures</h3></summary>
-          <dl>
-            <div><dt>Pedicure</dt><dd>$30</dd></div>
-            <div><dt>French Pedicure</dt><dd>$35</dd></div>
-            <div><dt>Special Pedicure</dt><dd>$50</dd></div>
-            <div><dt>Green Tea Spa</dt><dd>$60</dd></div>
-            <div><dt>Aroma Spa</dt><dd>$65</dd></div>
-            <div><dt>Herb Milk &amp; Honey</dt><dd>$100</dd></div>
-            <div><dt>Polish Change</dt><dd>$15</dd></div>
-            <div><dt>Color Gel Pedicure</dt><dd>$50</dd></div>
-          </dl>
-        </details>
-        <details>
-          <summary><h3>UV Gel</h3></summary>
-          <dl>
-            <div><dt>New Set</dt><dd>$70–$100</dd></div>
-            <div><dt>Pink &amp; White French Set</dt><dd>$85</dd></div>
-            <div><dt>Clear Fill-In</dt><dd>$50</dd></div>
-            <div><dt>French Fill-In</dt><dd>$65</dd></div>
-            <div><dt>Fill-In with Color Gel</dt><dd>$55</dd></div>
-          </dl>
-        </details>
-        <details>
-          <summary><h3>Nail Extensions &amp; Enhancements</h3></summary>
-          <dl>
-            <div><dt>Silk Extensions</dt><dd>$70</dd></div>
-            <div><dt>Tip Set with Powder</dt><dd>$70</dd></div>
-            <div><dt>Tip Set with Acrylic</dt><dd>$70</dd></div>
-            <div><dt>Tip Set with French</dt><dd>$95</dd></div>
-            <div><dt>Tip Set with Color Gel</dt><dd>$85</dd></div>
-            <div><dt>Acrylic / Powder Fill-In</dt><dd>$45</dd></div>
-            <div><dt>Fill-In with Color Gel</dt><dd>$50</dd></div>
-          </dl>
-        </details>
-        <details>
-          <summary><h3>Waxing &amp; Threading</h3></summary>
-          <dl>
-            <div><dt>Eyebrow</dt><dd>$12</dd></div>
-            <div><dt>Lip</dt><dd>$8</dd></div>
-            <div><dt>Chin</dt><dd>$10</dd></div>
-            <div><dt>Cheek</dt><dd>$15</dd></div>
-            <div><dt>Full Face</dt><dd>$45</dd></div>
-            <div><dt>Underarm</dt><dd>$25</dd></div>
-            <div><dt>Half Arm</dt><dd>$30</dd></div>
-            <div><dt>Full Arm</dt><dd>$35</dd></div>
-            <div><dt>Bikini</dt><dd>$25 / $35</dd></div>
-            <div><dt>Brazilian Bikini</dt><dd>$50 / $55</dd></div>
-            <div><dt>Half Leg</dt><dd>$35</dd></div>
-            <div><dt>Full Leg</dt><dd>$45</dd></div>
-            <div><dt>Back</dt><dd>$40</dd></div>
-            <div><dt>Chest</dt><dd>$30</dd></div>
-            <div><dt>Stomach</dt><dd>$10</dd></div>
-            <div><dt>Shoulder</dt><dd>$40</dd></div>
-            <div><dt>Threading</dt><dd>$15</dd></div>
-          </dl>
-        </details>
-        <details>
-          <summary><h3>Kids' Manicure &amp; Pedicure</h3></summary>
-          <dl>
-            <div><dt>Under 10 Years Old</dt><dd>$30</dd></div>
-            <div><dt>Under 16 Years Old</dt><dd>$40</dd></div>
-          </dl>
-        </details>
-        <details>
-          <summary><h3>Other services</h3></summary>
-          <p>For Dazzle Dry manicures, dip powder manicures, Gel X, Hard Gel manicures, Organic Gel, nail art, spa pedicures and eyebrow tint, <a href="tel:+15166746245">call for pricing</a>.</p>
-        </details>
+    </div>
+
+    <section class="wrap services" id="services" aria-labelledby="menu-title">
+      <div class="menu-intro">
+        <h2 id="menu-title">Services <em>&amp; prices</em></h2>
+        <div class="search" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" placeholder="Search services" aria-label="Search services" autocomplete="off" aria-controls="menu">
+          <button type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <p class="results" role="status"></p>
+      </div>
+      <div id="menu" class="menu">
+          <details open>
+            <summary><h3>Manicures</h3></summary>
+            <dl>
+              <div><dt>Manicure</dt><dd>$15</dd></div>
+              <div><dt>French Manicure</dt><dd>$20</dd></div>
+              <div><dt>Buff Manicure</dt><dd>$20</dd></div>
+              <div><dt>Spa Manicure</dt><dd>$45</dd></div>
+              <div><dt>Paraffin Manicure</dt><dd>$40</dd></div>
+              <div><dt>Polish Change</dt><dd>$10</dd></div>
+              <div><dt>Color Gel Manicure</dt><dd>$35</dd></div>
+              <div><dt>Color Gel French</dt><dd>$45</dd></div>
+              <div><dt>Powder Color Gel</dt><dd>$50</dd></div>
+              <div><dt>Powder Color French</dt><dd>$65</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary><h3>Pedicures</h3></summary>
+            <dl>
+              <div><dt>Pedicure</dt><dd>$30</dd></div>
+              <div><dt>French Pedicure</dt><dd>$35</dd></div>
+              <div><dt>Special Pedicure</dt><dd>$50</dd></div>
+              <div><dt>Green Tea Spa</dt><dd>$60</dd></div>
+              <div><dt>Aroma Spa</dt><dd>$65</dd></div>
+              <div><dt>Herb Milk &amp; Honey</dt><dd>$100</dd></div>
+              <div><dt>Polish Change</dt><dd>$15</dd></div>
+              <div><dt>Color Gel Pedicure</dt><dd>$50</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary><h3>UV Gel</h3></summary>
+            <dl>
+              <div><dt>New Set</dt><dd>$70–$100</dd></div>
+              <div><dt>Pink &amp; White French Set</dt><dd>$85</dd></div>
+              <div><dt>Clear Fill-In</dt><dd>$50</dd></div>
+              <div><dt>French Fill-In</dt><dd>$65</dd></div>
+              <div><dt>Fill-In with Color Gel</dt><dd>$55</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary><h3>Nail Extensions &amp; Enhancements</h3></summary>
+            <dl>
+              <div><dt>Silk Extensions</dt><dd>$70</dd></div>
+              <div><dt>Tip Set with Powder</dt><dd>$70</dd></div>
+              <div><dt>Tip Set with Acrylic</dt><dd>$70</dd></div>
+              <div><dt>Tip Set with French</dt><dd>$95</dd></div>
+              <div><dt>Tip Set with Color Gel</dt><dd>$85</dd></div>
+              <div><dt>Acrylic / Powder Fill-In</dt><dd>$45</dd></div>
+              <div><dt>Fill-In with Color Gel</dt><dd>$50</dd></div>
+            </dl>
+          </details>
+          <details data-keywords="waxing">
+            <summary><h3>Waxing &amp; Threading</h3></summary>
+            <dl>
+              <div><dt>Eyebrow</dt><dd>$12</dd></div>
+              <div><dt>Lip</dt><dd>$8</dd></div>
+              <div><dt>Chin</dt><dd>$10</dd></div>
+              <div><dt>Cheek</dt><dd>$15</dd></div>
+              <div><dt>Full Face</dt><dd>$45</dd></div>
+              <div><dt>Underarm</dt><dd>$25</dd></div>
+              <div><dt>Half Arm</dt><dd>$30</dd></div>
+              <div><dt>Full Arm</dt><dd>$35</dd></div>
+              <div><dt>Bikini</dt><dd>$25 / $35</dd></div>
+              <div><dt>Brazilian Bikini</dt><dd>$50 / $55</dd></div>
+              <div><dt>Half Leg</dt><dd>$30</dd></div>
+              <div><dt>Full Leg</dt><dd>$45</dd></div>
+              <div><dt>Back</dt><dd>$40</dd></div>
+              <div><dt>Chest</dt><dd>$30</dd></div>
+              <div><dt>Stomach</dt><dd>$10</dd></div>
+              <div><dt>Shoulder</dt><dd>$40</dd></div>
+              <div data-keywords="threading"><dt>Threading</dt><dd>$15</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary><h3>Kids' Manicure &amp; Pedicure</h3></summary>
+            <dl>
+              <div><dt>Under 10 Years Old</dt><dd>$30</dd></div>
+              <div><dt>Under 16 Years Old</dt><dd>$40</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary><h3>Other services</h3></summary>
+            <ul>
+              <li>Dazzle Dry manicure</li>
+              <li>Dip powder manicure</li>
+              <li>Gel X</li>
+              <li>Hard Gel manicure</li>
+              <li>Organic Gel</li>
+              <li>Nail art</li>
+              <li>Spa pedicure</li>
+              <li>Eyebrow tint</li>
+            </ul>
+            <a class="link" href="tel:+15166746245">Call for pricing <svg class="icon" aria-hidden="true"><use href="#phone"/></svg></a>
+          </details>
+          <p class="empty" hidden>Can’t find a service? <a href="tel:+15166746245">Call (516) 674-6245</a></p>
       </div>
     </section>
 
-    <section class="gifts" id="gifts" aria-labelledby="gift-heading">
-      <div class="wrap gifts-inner">
-        <div class="gift-art" aria-hidden="true">
-          <div class="envelope">
-            <div class="flap"></div>
-            <div class="seal"><img src="assets/flower.svg" width="44" height="44" alt="" loading="lazy"></div>
-          </div>
-          <img class="gift-flower" src="assets/hibiscus.webp" width="1000" height="1000" alt="" loading="lazy">
-        </div>
-        <div class="gift-copy">
-          <h2 id="gift-heading">Gift certificates</h2>
-          <p>Gift certificates are available at Village Nails of Glen Cove. Call the salon for purchase details.</p>
-          <a class="button" href="tel:+15166746245">
-            <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call about gift certificates
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap visit" id="visit" aria-labelledby="visit-heading">
+    <section class="gift" id="gifts" aria-labelledby="gift-title">
+      <img src="assets/gift.webp" width="1536" height="1024" alt="" loading="lazy">
       <div>
-        <h2 id="visit-heading">Visit us</h2>
-        <address>
-          <p><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
-            <span>214 Glen Cove Ave, Suite L<br>Glen Cove, NY 11542</span></p>
-          <a href="tel:+15166746245"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>(516) 674-6245</a>
+        <h2 id="gift-title">Gift <em>certificates</em></h2>
+        <p>Give someone a visit to Village Nails. Call the salon for gift certificate details.</p>
+        <a class="link" href="tel:+15166746245"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call about a gift certificate</a>
+      </div>
+    </section>
+
+    <section class="wrap visit" id="visit" aria-labelledby="visit-title">
+      <div>
+        <h2 id="visit-title">Visit <em>us</em></h2>
+        <address>214 Glen Cove Ave, Suite L<br>Glen Cove, NY 11542<br>
+          <a href="tel:+15166746245">(516) 674-6245</a>
         </address>
+        <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Village%20Nails%20of%20Glen%20Cove%2C%20214%20Glen%20Cove%20Ave%2C%20Suite%20L%2C%20Glen%20Cove%2C%20NY%2011542&amp;destination_place_id=ChIJFyeDAZSFwokRTmAx9wRManQ"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Get directions</a>
       </div>
       <div class="hours">
-        <h3><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Hours</h3>
+        <h3>Salon hours</h3>
         <dl>
           <div><dt>Monday–Friday</dt><dd>9:30 AM–7 PM</dd></div>
           <div><dt>Saturday</dt><dd>9 AM–7 PM</dd></div>
           <div><dt>Sunday</dt><dd>10 AM–6 PM</dd></div>
         </dl>
       </div>
-      <div class="visit-links">
-        <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Village%20Nails%20of%20Glen%20Cove%2C%20214%20Glen%20Cove%20Ave%2C%20Suite%20L%2C%20Glen%20Cove%2C%20NY%2011542&amp;destination_place_id=ChIJFyeDAZSFwokRTmAx9wRManQ">
-          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Get directions
-        </a>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Village%20Nails%20of%20Glen%20Cove%2C%20214%20Glen%20Cove%20Ave%2C%20Suite%20L%2C%20Glen%20Cove%2C%20NY%2011542&amp;query_place_id=ChIJFyeDAZSFwokRTmAx9wRManQ">
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2.5 6 2.5 6-2.5V19l-6 2.5L9 19l-6 2.5ZM9 2.5V19m6-14v16.5"/></svg>View on Google Maps
-        </a>
-        <a class="text-link" href="https://www.yelp.com/biz/EiHMHRSe0HxrZNVu_HDR1w">
-          <svg class="icon" aria-hidden="true"><use href="#yelp"/></svg>Find us on Yelp
-        </a>
-      </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap footer-inner">
-      <a class="wordmark" href="#top"><span>Village Nails <span class="town">of Glen Cove</span></span></a>
-      <address><span>214 Glen Cove Ave, Suite L,</span> Glen Cove, NY 11542
-        <a href="tel:+15166746245">(516) 674-6245</a>
-      </address>
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Village Nails of Glen Cove">
+        <img src="assets/cove.svg" alt="" width="48" height="48">
+        <span>Village Nails <small>of Glen Cove</small></span>
+      </a>
+      <address>214 Glen Cove Ave, Suite L, Glen Cove, NY 11542 <a href="tel:+15166746245">(516) 674-6245</a></address>
       <nav aria-label="Salon listings">
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Village%20Nails%20of%20Glen%20Cove%2C%20214%20Glen%20Cove%20Ave%2C%20Suite%20L%2C%20Glen%20Cove%2C%20NY%2011542&amp;query_place_id=ChIJFyeDAZSFwokRTmAx9wRManQ">Google Maps</a>
-        <a href="https://www.yelp.com/biz/EiHMHRSe0HxrZNVu_HDR1w">Yelp</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Village%20Nails%20of%20Glen%20Cove%2C%20214%20Glen%20Cove%20Ave%2C%20Suite%20L%2C%20Glen%20Cove%2C%20NY%2011542&amp;query_place_id=ChIJFyeDAZSFwokRTmAx9wRManQ">Google Maps <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://www.yelp.com/biz/EiHMHRSe0HxrZNVu_HDR1w">Yelp <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </nav>
     </div>
   </footer>
 
-  <script>
-    // Keep the two main actions within reach after scrolling past them on a phone.
-    if ('IntersectionObserver' in window) {
-      const links = document.querySelector('.hero-links');
-      const bar = document.createElement('div');
-      bar.className = 'booking-bar';
-      for (const link of links.querySelectorAll('.button')) {
-        bar.append(link.cloneNode(true));
-      }
-      document.body.append(bar);
-      const observer = new IntersectionObserver(([entry]) => {
-        bar.classList.toggle('visible', !entry.isIntersecting);
-      }, { rootMargin: '-32px 0px 0px' });
-      observer.observe(document.querySelector('.hero'));
-    }
-  </script>
+  <nav class="mobile-actions" aria-label="Appointment and directions">
+    <a href="tel:+15166746245"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call to book</a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Village%20Nails%20of%20Glen%20Cove%2C%20214%20Glen%20Cove%20Ave%2C%20Suite%20L%2C%20Glen%20Cove%2C%20NY%2011542&amp;destination_place_id=ChIJFyeDAZSFwokRTmAx9wRManQ"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Directions</a>
+  </nav>
 </body>
 </html>
